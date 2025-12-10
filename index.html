@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Desenvolvimento - Vinicius & Diego</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .greeting {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-intro {
+            position: relative;
+            z-index: 2;
+        }
+
+        .names {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .roles {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+        }
+
+        .highlight {
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .section {
+            padding: 40px 50px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            color: #4f46e5;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            background-color: #e0e7ff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .proposal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .proposal-card {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid #4f46e5;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .proposal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        .card-list {
+            list-style-type: none;
+        }
+
+        .card-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .card-list li i {
+            color: #4f46e5;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .investment-section {
+            background-color: #f0f9ff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .pricing-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .member-role {
+            color: #64748b;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .hourly-rate {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 15px 0;
+        }
+
+        .total-estimate {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .total-label {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .total-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .total-note {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .quality-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .quality-icon {
+            background-color: #e0e7ff;
+            color: #4f46e5;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .step {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            width: 180px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #4f46e5;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: #4f46e5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin: 0 auto 15px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 50px;
+            background-color: #1e293b;
+            color: white;
+            border-radius: 0 0 16px 16px;
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fbbf24;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item a {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 60vw;
+        }
+
+        .contact-item i {
+            color: #fbbf24;
+        }
+
+        @media (max-width: 768px) {
+
+            .header,
+            .section {
+                padding: 30px 25px;
+            }
+
+            .names {
+                font-size: 2rem;
+            }
+
+            .proposal-grid,
+            .pricing-container,
+            .quality-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="team-intro">
+                <h1 class="names">Prezado Francisco,</h1>
+                <p class="roles">Somos um time que cuida do seu projeto digital: desenhamos como será, construímos o
+                    site e o sistema e colocamos para funcionar. Você traz a ideia e nós transformamos em algo bonito,
+                    simples de usar e pronto para o dia a dia. Vamos criar toda a parte visual, a experiência do
+                    usuário, as funcionalidades e as regras de negócio para as suas demandas. No final, você fica com
+                    uma solução que funciona, sem complicação, e com a gente por perto para ajustar o que for preciso.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-bullseye"></i> O que vamos fazer por você</h2>
+            <p style="margin-bottom: 25px; font-size: 1.1rem;">Cuidamos do projeto do início ao fim, incluindo:</p>
+
+            <div class="proposal-grid">
+                <div class="proposal-card">
+                    <h3 class="card-title">Visual e facilidade de uso</h3>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Criação da aparência e da identidade</li>
+                        <li><i class="fas fa-check-circle"></i> Versão de teste para você aprovar antes</li>
+                        <li><i class="fas fa-check-circle"></i> Funciona bem no celular e no computador</li>
+                    </ul>
+                </div>
+
+                <div class="proposal-card">
+                    <h3 class="card-title">Construção do sistema</h3>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Parte visível para o usuário (computador e celular)</li>
+                        <li><i class="fas fa-check-circle"></i> Parte interna que faz tudo funcionar</li>
+                        <li><i class="fas fa-check-circle"></i> Organização segura dos dados</li>
+                        <li><i class="fas fa-check-circle"></i> Acesso com senha e níveis de permissão</li>
+                        <li><i class="fas fa-check-circle"></i> Upload e armazenamento de fotos e arquivos</li>
+                        <li><i class="fas fa-check-circle"></i> Conexão com serviços como WhatsApp</li>
+                    </ul>
+                </div>
+
+                <div class="proposal-card">
+                    <h3 class="card-title">Publicação e funcionamento</h3>
+                    <ul class="card-list">
+                        <li><i class="fas fa-check-circle"></i> Preparamos onde o sistema vai rodar</li>
+                        <li><i class="fas fa-check-circle"></i> Organizamos o projeto para atualizações seguras</li>
+                        <li><i class="fas fa-check-circle"></i> Colocamos no ar para seus clientes usarem</li>
+                        <li><i class="fas fa-check-circle"></i> Testamos e acompanhamos a estabilidade</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="investment-section">
+                <h3 class="card-title">Tempo estimado de trabalho: 240 horas (divididas entre nós dois) e entrega
+                    prevista em 2 meses.</h3>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Investimento</h2>
+            <p style="margin-bottom: 20px;">O investimento cobre do planejamento à entrega, incluindo suporte inicial.
+            </p>
+
+            <div class="pricing-container">
+                <div class="pricing-card">
+                    <h3 class="member-name">Diego</h3>
+                    <p class="member-role">UI/UX & Full Stack</p>
+                    <div class="hourly-rate">R$ 65/h</div>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 class="member-name">Vinicius</h3>
+                    <p class="member-role">Frontend & Full Stack</p>
+                    <div class="hourly-rate">R$ 40/h</div>
+                </div>
+            </div>
+
+            <div class="total-estimate">
+                <div class="total-label">Estimativa total</div>
+                <div class="total-value">R$ 15.600</div>
+                <div class="total-note">Valor para um projeto completo (visual, construção, testes e publicação). Pode
+                    variar conforme ajustes e novas funcionalidades.</div>
+            </div>
+
+            <div class="investment-section">
+                <h3 class="card-title">Por que esse valor?</h3>
+                <ul class="card-list">
+                    <li><i class="fas fa-check-circle"></i> Projeto sob medida para sua realidade, sem soluções
+                        genéricas.</li>
+                    <li><i class="fas fa-check-circle"></i> Economia de tempo: você foca no negócio, nós cuidamos do
+                        digital.</li>
+                    <li><i class="fas fa-check-circle"></i> Menos riscos: testes e acompanhamento para evitar erros e
+                        quedas.</li>
+                    <li><i class="fas fa-check-circle"></i> Suporte pós-entrega e possibilidade de melhorias futuras.
+                    </li>
+                    <li><i class="fas fa-check-circle"></i> Entregas por etapas com sua aprovação em cada fase.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-award"></i> Compromisso com Qualidade</h2>
+            <p style="margin-bottom: 25px;">Garantimos:</p>
+
+            <div class="quality-grid">
+                <div class="quality-item">
+                    <div class="quality-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 8px;">Construção bem feita</h3>
+                        <p>Projeto organizado, fácil de manter e preparado para crescer.</p>
+                    </div>
+                </div>
+
+                <div class="quality-item">
+                    <div class="quality-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 8px;">Rápido e leve</h3>
+                        <p>Páginas que abrem rápido e funcionam bem em qualquer aparelho.</p>
+                    </div>
+                </div>
+
+                <div class="quality-item">
+                    <div class="quality-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 8px;">Entregas em etapas</h3>
+                        <p>Você acompanha cada parte e aprova antes de seguir.</p>
+                    </div>
+                </div>
+
+                <div class="quality-item">
+                    <div class="quality-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 8px;">Acompanhamento e suporte</h3>
+                        <p>Estamos disponíveis para ajustes e dúvidas após a entrega.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p
+                style="margin-top: 30px; font-style: italic; background-color: #f0f9ff; padding: 20px; border-radius: 12px; border-left: 4px solid #4f46e5;">
+                Nosso objetivo é entregar uma solução moderna, robusta e pronta para crescer junto com o negócio.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-road"></i> Próximos Passos</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1rem;">Caso esteja alinhado com o que você busca, podemos:</p>
+
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Definir exatamente o que será entregue</h3>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Organizar o que é mais importante primeiro</h3>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Apresentar datas e custos</h3>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Começar a construir</h3>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 30px; font-size: 1.1rem;">
+                Estamos à disposição para qualquer ajuste.
+            </p>
+        </div>
+
+        <div class="footer">
+            <div class="signature">Vinicius & Diego</div>
+            <div class="tagline">Desenvolvimento e Design</div>
+            <p>Obrigado pela oportunidade!</p>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>viniciusfoxsantos@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>(48) 99201-7424</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    <a style="color: white; text-decoration: underline;"
+                        href="https://vinicius-dev-portifoilio.netlify.app/"
+                        target="_blank">https://vinicius-dev-portifoilio.netlify.app/</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para gerar o PDF
+        function generatePDF() {
+            window.print();
+        }
+
+        // Adiciona botão de impressão/PDF para visualização
+        document.addEventListener('DOMContentLoaded', function () {
+            const printBtn = document.createElement('button');
+            printBtn.innerHTML = '<i class="fas fa-file-pdf"></i> Gerar PDF';
+            printBtn.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+                color: white;
+                border: none;
+                border-radius: 50px;
+                padding: 15px 25px;
+                font-weight: 600;
+                cursor: pointer;
+                box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                transition: all 0.3s ease;
+            `;
+
+            printBtn.onmouseover = function () {
+                this.style.transform = 'translateY(-3px)';
+                this.style.boxShadow = '0 8px 20px rgba(79, 70, 229, 0.6)';
+            };
+
+            printBtn.onmouseout = function () {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 5px 15px rgba(79, 70, 229, 0.4)';
+            };
+
+            printBtn.onclick = generatePDF;
+            document.body.appendChild(printBtn);
+        });
+    </script>
+</body>
+
+</html>
